@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Martian+Mono:wght@100..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
 :root {
   /* Neutral */
   --grey-900: #151515;
@@ -6,30 +8,33 @@
 
   /* Folksy Gold */
   --gold-500: #d5966c;
-  --font-display: "Big Shoulders Display", sans-serif;
+  --font-display: "Big Shoulders", sans-serif;
   --font-body: "Outfit", sans-serif;
 
-  /* Text 1 (96 → 60) */
-  --text-1: clamp(60px, 6vw, 96px) / 0.9 var(--font-display);
+  /* Preset 1: Black weight (900), Fluid Size, 0.9 Line Height */
+  --font-preset-1:
+    900 clamp(3.75rem, 2.48rem + 5.41vw, 6rem)/0.9 "Big Shoulders", sans-serif;
 
-  /* Text 2 (70 → 55) */
-  --text-2: clamp(55px, 5vw, 70px) / 1 var(--font-display);
+  /* Preset 2: Black weight (900), Fluid Size, 1.0 Line Height */
+  --font-preset-2:
+    900 clamp(3.43rem, 2.38rem + 4.51vw, 4.37rem)/1 "Big Shoulders", sans-serif;
 
-  /* Text 3 (60 → 50) */
-  --text-3: clamp(50px, 4.5vw, 60px) / 1 var(--font-display);
+  /* Preset 3: Black weight (900), Fluid Size, 1.0 Line Height */
+  --font-preset-3:
+    900 clamp(3.12rem, 2.42rem + 3vw, 3.75rem)/1 "Big Shoulders", sans-serif;
 
-  /* Text 4 (36 → ~28 inferred) */
-  --text-4: clamp(28px, 3vw, 36px) / 1 var(--font-display);
+  /* Preset 4: Black weight (900), 36px, 1.0 Line Height */
+  --font-preset-4: 900 2.25rem/1 "Big Shoulders", sans-serif;
 
-  /* Text 5 (22 → ~18 inferred) */
-  --text-5: clamp(18px, 2vw, 22px) / 1.4 var(--font-body);
+  /* Preset 5: Light weight (300), 22px, 1.4 Line Height */
+  --font-preset-5: 300 1.37rem/1.4 "Outfit", sans-serif;
 
-  /* Text 6 (20 → ~16 inferred) */
-  --text-6: clamp(16px, 1.8vw, 20px) / 1 var(--font-display);
-  --text-6-letter: 0.18em;
+  /* Preset 6: ExtraBold (800), 20px, 1.0 Line Height (Spacing must be separate) */
+  --font-preset-6: 800 1.25rem/1 "Big Shoulders", sans-serif;
+  --letter-spacing-6: 3.64px;
 
-  /* Text 7 (18 → ~16 inferred) */
-  --text-7: clamp(16px, 1.6vw, 18px) / 1.4 var(--font-body);
+  /* Preset 7: Light weight (300), 18px, 1.4 Line Height */
+  --font-preset-7: 300 1.12rem/1.4 "Outfit", sans-serif;
 }
 
 * {
@@ -39,33 +44,147 @@
 }
 
 main {
-  padding-bottom: 6rem;
   display: flex;
   flex-direction: column;
-  gap: 6rem;
 }
-h1 span {
-  font: var(--text-1);
+#map {
+  height: clamp(500px, 550px, 600px);
+  width: 100vw;
+}
+.home.hide {
   display: none;
 }
+.map {
+  position: relative;
+}
 
-h1 img {
+.map a {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2000;
+}
+.map.hide {
+  display: none;
+}
+h1 span {
+  font: var(--font-preset-1);
+  display: none;
+  text-align: left;
+}
+.section1 h1 {
+  margin-left: 0;
+  margin-right: auto;
+  display: flex;
+  justify-content: flex-start;
+}
+.section1 h1 img {
   height: clamp(108px, 10vw, 172px);
 }
 p {
-  font: var(--text-7);
+  font: var(--font-preset-7);
   color: var(--grey-700);
 }
 
 h2 {
-  font: var(--text-3);
+  font: var(--font-preset-3);
   text-transform: uppercase;
 }
 
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.home img {
+  width: 100%;
+  height: auto;
+}
+.section1 {
+  margin-bottom: 2rem;
+}
+.section1,
+.section2,
+.section3 {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.section3 {
+  padding-bottom: 6rem;
+}
+.location {
+  background-color: var(--grey-900);
+  color: var(--white);
+  padding: 4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.right-con {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.location p {
+  color: var(--white);
+}
+.location h3 {
+  font: var(--font-preset-2);
+  text-transform: uppercase;
+}
+.location h4 {
+  color: var(--gold-500);
+  font: var(--font-preset-4);
+}
+a.location-con {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  width: 260px;
+  height: auto;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+a span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+a .location {
+  background-color: var(--grey-900);
+  font: var(--font-preset-6);
+  text-transform: uppercase;
+  color: var(--white);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+a .arrow {
+  background-color: var(--gold-500);
+  width: 56px;
+  padding: 1.25rem;
+}
+a .arrow img {
+  height: 1.75rem;
+  width: auto;
+}
 .dark-con {
   background-color: var(--grey-900);
   color: var(--white);
   padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 .dark-con p {
   color: var(--white);
@@ -75,9 +194,45 @@ footer {
   background-color: var(--grey-900);
   color: var(--white);
   text-align: left;
-  padding: 2rem;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 footer p {
   color: var(--white);
+}
+.footer.second {
+  background-color: var(--gold-500);
+  color: var(--grey-900);
+}
+.footer.second p {
+  color: var(--grey-900);
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+}
+.second .facebook {
+  content: url("./img/fb2.png");
+  height: 1.75rem;
+  width: 1.75rem;
+}
+.second .instagram {
+  content: url("./img/inst2.webp");
+  height: 1.75rem;
+  width: 1.75rem;
+}
+.second .twitter {
+  content: url("./img/twt2.png");
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .hero-img {
+    content: url("./img/desktop/image-hero@2x.jpg");
+  }
 }
