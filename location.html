@@ -3,12 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./img/favicon-32x32.png"
-    />
+    <meta name="description" content="Find the Modern Art Gallery at 99 King Street, Newport, Rhode Island." />
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png" />
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -20,66 +16,67 @@
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
+      defer
     ></script>
-    <title>Frontend Mentor | Art gallery website</title>
+    <script src="./script.js" defer></script>
+    <title>Our Location | Modern Art Gallery</title>
   </head>
   <body>
     <main>
       <div class="map">
-        <div id="map"></div>
-        <a
-          href="https://yehudahason.github.io/art-gallery-website/"
-          class="location-con"
-          ><span class="arrow"
-            ><img src="./img/icon-arrow-left.svg" alt=""
-          /></span>
-          <span class="location">Back To Home</span>
+        <a href="./index.html" class="location-con back-link">
+          <span class="arrow"><img src="./img/icon-arrow-left.svg" alt="" /></span>
+          <span class="link-label">Back to home</span>
         </a>
-        <div class="location">
-          <h1>Our location</h1>
-          <div class="right-con">
-            <h4>99 KING STREET</h4>
-            <p>
-              Newport <br />
-              RI 02840 <br />
-              United States of America
-            </p>
-            <p>
-              Our newly opened gallery is located near the Edward King House on
-              99 King Street, the Modern Art Gallery is free to all visitors and
-              open seven days a week from 8am to 9pm.
-            </p>
-          </div>
-        </div>
+        <a href="#location-title" class="skip-map">Skip map to gallery address</a>
+        <picture id="map-fallback" class="map-fallback">
+          <source media="(min-width: 73rem)" srcset="./img/desktop/image-map.png 1x, ./img/desktop/image-map@2x.png 2x" />
+          <source media="(min-width: 48rem)" srcset="./img/tablet/image-map.png 1x, ./img/tablet/image-map@2x.png 2x" />
+          <img src="./img/mobile/image-map.png"
+            srcset="./img/mobile/image-map.png 1x, ./img/mobile/image-map@2x.png 2x"
+            width="375" height="550" alt="Map showing the gallery near the Edward King House in Newport. The street address follows below." />
+        </picture>
+        <div id="map" role="region" aria-label="Interactive map of 99 King Street, Newport" aria-describedby="map-instructions" inert></div>
+        <p id="map-instructions" class="sr-only">
+          Use the arrow keys to pan and the plus and minus keys to zoom.
+          Press Tab to move through the map controls or continue to the page.
+        </p>
       </div>
+
+      <section class="location" aria-labelledby="location-title">
+        <h1 id="location-title" tabindex="-1">Our location</h1>
+        <div class="right-con">
+          <h2>99 King Street</h2>
+          <address>
+            Newport <br />
+            RI 02840 <br />
+            United States of America
+          </address>
+          <p>
+            Our newly opened gallery is located near the Edward King House on
+            99 King Street, the Modern Art Gallery is free to all visitors and
+            open seven days a week from 8am to 9pm.
+          </p>
+        </div>
+      </section>
     </main>
     <footer class="footer second">
-      <img src="./img/logo-dark.svg" alt="logo" class="footer-logo" />
+      <img src="./img/logo-dark.svg" alt="Modern Art Gallery" class="footer-logo" />
       <p>
         The Modern Art Gallery is free to all visitors and open seven days a
         week from 8am to 9pm. Find us at 99 King Street, Newport, USA.
       </p>
-      <div class="links">
-        <a href="https://www.facebook.com">
-          <img
-            class="facebook"
-            src="./img/icon-facebook.svg"
-            alt="visit us on facebook"
-        /></a>
-        <a href="https://www.instagram.com/">
-          <img
-            class="instagram"
-            src="./img/icon-instagram.svg"
-            alt="visit us on instagram"
-        /></a>
-        <a href="https://twitter.com/"
-          ><img
-            class="twitter"
-            src="./img/icon-twitter.svg"
-            alt="visit us on twitter"
-        /></a>
-      </div>
+      <nav class="links" aria-label="Social media">
+        <a href="https://www.facebook.com" aria-label="Facebook">
+          <img src="./img/fb2.png" alt="" />
+        </a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">
+          <img src="./img/inst2.webp" alt="" />
+        </a>
+        <a href="https://twitter.com/" aria-label="Twitter">
+          <img src="./img/twt2.png" alt="" />
+        </a>
+      </nav>
     </footer>
-    <script src="./script.js" defer></script>
   </body>
 </html>

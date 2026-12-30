@@ -3,67 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./img/favicon-32x32.png"
-    />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin=""
-    />
+    <meta name="description" content="Explore the collections of the Modern Art Gallery in Newport, Rhode Island. Admission is free." />
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32x32.png" />
     <link rel="stylesheet" href="style.css" />
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-      crossorigin=""
-    ></script>
-    <title>Frontend Mentor | Art gallery website</title>
+    <title>Modern Art Gallery | Frontend Mentor</title>
   </head>
   <body>
     <main>
-      <div class="hero-con">
-        <div class="black-bg">
-          <img src="./img/logo-light.svg" alt="logo" class="logo-light" />
+      <section class="hero-con" aria-labelledby="gallery-title">
+        <div class="black-bg" aria-hidden="true">
+          <img src="./img/logo-light.svg" alt="" class="logo-light" />
         </div>
         <div class="img-con">
-          <img src="./img/logo-dark.svg" alt="logo" class="float-logo-dark" />
-          <img
-            src="./img/mobile/image-hero.jpg"
-            alt="hero image"
-            class="hero-img"
-          />
+          <img src="./img/logo-dark.svg" alt="" class="float-logo-dark" />
+          <picture class="hero-picture">
+            <source media="(min-width: 48rem)" srcset="./img/desktop/image-hero@2x.jpg" />
+            <img
+              src="./img/mobile/image-hero.jpg"
+              srcset="./img/mobile/image-hero.jpg 1x, ./img/mobile/image-hero@2x.jpg 2x"
+              width="375"
+              height="240"
+              alt="Two visitors looking at a large portrait of a woman wearing glasses"
+              class="hero-img"
+            />
+          </picture>
         </div>
-        <div class="dummy-div"></div>
-        <section class="section1">
-          <h1>
-            <img src="./img/logo-dark.svg" alt="logo" class="logo-dark" />
-            <span>Modern Art Gallery</span>
+        <div class="section1">
+          <h1 id="gallery-title">
+            <img src="./img/logo-dark.svg" alt="" class="logo-dark" />
+            <span class="sr-only">Modern Art Gallery</span>
           </h1>
           <p>
             The arts in the collection of the Modern Art Gallery all started
             from a spark of inspiration. Will these pieces inspire you? Visit us
             and find out.
           </p>
-          <a
-            href="https://yehudahason.github.io/art-gallery-website/location.html"
-            class="location-con"
-          >
-            <span class="location">Our location</span
-            ><span class="arrow"
-              ><img src="./img/icon-arrow-right.svg" alt=""
-            /></span>
+          <a href="./location.html" class="location-con">
+            <span class="link-label">Our location</span>
+            <span class="arrow"><img src="./img/icon-arrow-right.svg" alt="" /></span>
           </a>
-        </section>
-      </div>
+        </div>
+      </section>
+
       <div class="home">
         <section class="section2">
           <div class="container2">
-            <img src="./img/mobile/image-grid-1.jpg" alt="gallery image" />
+            <picture>
+              <source media="(min-width: 73rem)" srcset="./img/desktop/image-grid-1@2x.jpg" />
+              <img src="./img/mobile/image-grid-1.jpg"
+                srcset="./img/mobile/image-grid-1.jpg 1x, ./img/mobile/image-grid-1@2x.jpg 2x"
+                width="343" height="320" alt="Colorful abstract artworks and a sculpture displayed in a gallery" />
+            </picture>
             <div class="text2">
               <h2>Your day at the gallery</h2>
               <p>
@@ -74,16 +64,25 @@
             </div>
           </div>
         </section>
+
         <section class="section3">
           <div class="container3">
-            <img
-              src="./img/mobile/image-grid-2.jpg"
-              alt="gallery image"
-              class="grid2"
-            />
+            <picture class="grid2">
+              <source media="(min-width: 73rem)" srcset="./img/desktop/image-grid-2.jpg 1x, ./img/desktop/image-grid-2@2x.jpg 2x" />
+              <source media="(min-width: 48rem)" srcset="./img/tablet/image-grid-2.jpg 1x, ./img/tablet/image-grid-2@2x.jpg 2x" />
+              <img src="./img/mobile/image-grid-2.jpg"
+                srcset="./img/mobile/image-grid-2.jpg 1x, ./img/mobile/image-grid-2@2x.jpg 2x"
+                width="343" height="480" alt="A wooden bench facing a black-and-white photograph in a quiet exhibition room" />
+            </picture>
 
             <div class="column">
-              <img src="./img/mobile/image-grid-3.jpg" alt="gallery image" />
+              <picture>
+                <source media="(min-width: 73rem)" srcset="./img/desktop/image-grid-3.jpg 1x, ./img/desktop/image-grid-3@2x.jpg 2x" />
+                <source media="(min-width: 48rem)" srcset="./img/tablet/image-grid-3@2x.jpg" />
+                <img src="./img/mobile/image-grid-3.jpg"
+                  srcset="./img/mobile/image-grid-3.jpg 1x, ./img/mobile/image-grid-3@2x.jpg 2x"
+                  width="343" height="200" alt="Visitors admiring paintings in a bright, spacious gallery" />
+              </picture>
 
               <div class="dark-con">
                 <h2>Come &amp; be inspired</h2>
@@ -98,45 +97,27 @@
       </div>
     </main>
     <footer class="footer">
-      <img src="./img/logo-light.svg" alt="logo" class="footer-logo" />
-
+      <img src="./img/logo-light.svg" alt="Modern Art Gallery" class="footer-logo" />
       <p>
         The Modern Art Gallery is free to all visitors and open seven days a
         week from 8am to 9pm. Find us at 99 King Street, Newport, USA.
       </p>
-      <div class="links">
-        <a href="https://www.facebook.com">
-          <img
-            class="facebook"
-            src="./img/icon-facebook.svg"
-            alt="visit us on facebook"
-        /></a>
-        <a href="https://www.instagram.com/">
-          <img
-            class="instagram"
-            src="./img/icon-instagram.svg"
-            alt="visit us on instagram"
-        /></a>
-        <a href="https://twitter.com/"
-          ><img
-            class="twitter"
-            src="./img/icon-twitter.svg"
-            alt="visit us on twitter"
-        /></a>
-      </div>
+      <nav class="links" aria-label="Social media">
+        <a href="https://www.facebook.com" aria-label="Facebook">
+          <img src="./img/icon-facebook.svg" alt="" />
+        </a>
+        <a href="https://www.instagram.com/" aria-label="Instagram">
+          <img src="./img/icon-instagram.svg" alt="" />
+        </a>
+        <a href="https://twitter.com/" aria-label="Twitter">
+          <img src="./img/icon-twitter.svg" alt="" />
+        </a>
+      </nav>
       <div class="attribution">
         <span class="separator" aria-hidden="true"> • </span>
         Coded by
-        <a
-          href="https://www.frontendmentor.io/profile/yehudahason"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          @Yehuda Hason
-        </a>
+        <a href="https://www.frontendmentor.io/profile/yehudahason" target="_blank" rel="noopener noreferrer">@Yehuda Hason<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </footer>
-
-    <script src="./script.js" defer></script>
   </body>
 </html>
