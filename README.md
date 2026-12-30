@@ -86,5 +86,4 @@ The browser suite checks responsive layouts, keyboard navigation, the static map
 
 ## Author
 
-- GitHub - [Yehuda Hason](https://github.com/yehudahason)
-- Frontend Mentor - [@yehudahason](https://www.frontendmentor.io/profile/yehudahason)
+Coded by [Yehuda Hason](https://github.com/yehudahason).
